@@ -57,7 +57,7 @@ const Timecode = (() => {
     function seconds(frames) {
       if (!Number.isSafeInteger(frames) || frames < 0) throw new Error('Expected a non-negative frame count.');
       // Integer via BigInt to preserve milliseconds even on long, heavily overlapping lists.
-      const ms = (BigInt(frames) * BigInt(denominator) * 1000n + BigInt(numerator / 2 | 0)) / BigInt(numerator);
+      const ms = (BigInt(frames) * BigInt(denominator) * 1000n + BigInt(numerator) / 2n) / BigInt(numerator);
       return String(ms / 1000n) + '.' + String(ms % 1000n).padStart(3, '0');
     }
     return Object.freeze({rate, day, parse, format, seconds});

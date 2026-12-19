@@ -8,6 +8,7 @@ const Frameproof = (() => {
     if (typeof text !== 'string' || text.length > limits.chars)
       throw new Error('Use plain text up to 524,288 characters.');
     const lines = text.split(/\r\n|\n/);
+    if (text.endsWith('\n')) lines.pop(); // The final terminator does not start another row.
     if (lines.length > limits.lines) throw new Error('Too many physical lines (maximum 10,001).');
     const clips = [], ids = new Set();
     let clock, expected;
