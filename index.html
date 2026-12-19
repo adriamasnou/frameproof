@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src data:">
+<title>Frameproof · Reel inspector</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="timecode.js"></script><script defer src="audit.js"></script><script defer src="ui.js"></script>
+</head><body>
+<header><div class="lim bar"><div class="brand"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true"><path fill="currentColor" d="M0 0h18v6H6v20h12v6H0zm42 0H24v6h12v20H24v6h18zM12 10h18v12H12z"/></svg>Frameproof</div>
+<div class="seal">OFFLINE &nbsp;/&nbsp; LOCAL FILES ONLY</div><button id="export" class="ghost">Save JSON ↓</button></div></header>
+<main class="lim">
+<div class="heading"><div><div class="eyebrow">01 &nbsp; / &nbsp; POST-PRODUCTION</div><h1>Reel inspector</h1></div>
+<div class="presets"><label for="preset">Load an example</label><select id="preset">
+<option value="damage">Hidden frame swap</option><option value="clean">Corrected cut</option>
+<option value="midnight">Over midnight</option><option value="invalid">Skipped label</option>
+<option value="outside">Out of bounds</option><option value="custom" disabled>Custom reel</option>
+</select></div></div>
+<div class="surface" id="panel" aria-live="polite">
+<div class="statusline"><span id="status"></span><span id="spec" class="code"></span></div>
+<h2 id="summary"></h2>
+<div id="numbers"></div>
+<div id="track"><canvas id="timeline" aria-label="Frame coverage overview. The exact affected intervals follow below." role="img"></canvas>
+<div class="endpoints"><span id="first"></span><span id="last"></span></div></div>
+</div>
+<div class="lower">
+<section class="manifest">
+<div class="sub"><h3>Reel manifest</h3><span class="code" id="clips"></span></div>
+<p class="hint">Paste one track. IN is included. OUT is the first frame after the clip.</p>
+<textarea id="source" aria-label="Reel manifest" autocapitalize="off" autocomplete="off" spellcheck="false" rows="7"></textarea>
+<div class="action"><button id="inspect" class="primary">Inspect reel &nbsp; ↗</button><span class="hint">⌘ / Ctrl + Enter</span></div>
+<details><summary>Format and supported rates</summary>
+<p>Use a header <code>@ RATE IN OUT</code> for the whole expected range. Follow with one <code>ID IN OUT</code> per clip. Use spaces or tabs. Each ID must be unique. Blank lines are fine.</p>
+<p>Rates &nbsp; <code id="rates"></code></p>
+<p>Use HH:MM:SS:FF for ordinary counts. Use HH:MM:SS;FF for drop-frame. At 29.97df skip frame labels 00 and 01 at the start of every minute except multiples of ten. At 59.94df skip 00 through 03. Prefix the next day with <code>+1/</code>.</p>
+<p>All clips must share one continuous timecode axis. Intentional layers, cuts to different source clocks and speed changes are outside this check. See README for the full input contract.</p></details>
+</section>
+<section>
+<div class="sub"><h3>Inspection log</h3><div id="count" class="code"></div></div>
+<p class="hint" id="guide"></p>
+<div id="issues"></div>
+<div class="action" id="pages" hidden><button id="previous">← Back</button><span class="code" id="where"></span><button id="next">Next →</button></div>
+<div id="witness"></div>
+</section>
+</div>
+<footer>FRAMEPROOF &nbsp; / &nbsp; 1.0 <span>Coverage check for a single source reel</span></footer>
+</main></body></html>
